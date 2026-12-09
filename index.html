@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMICOOL – Klimatizacija, kuhinjska i prostorna ventilacija</title>
+<meta name="description" content="Klima servis EMICOOL – montaža, popravka, demontaža i čišćenje klima uređaja, kuhinjske i prostorne ventilacije. Radimo na čitavoj teritoriji Republike Srbije.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1aa3dc; --blue-d:#0b84b9; --blue-l:#e8f6fc;
+  --green:#8cc63f; --green-d:#6fa52a; --red:#ee3b3b;
+  --navy:#122634; --navy-2:#1c3546; --text:#3d4f5c; --muted:#6b7c88;
+  --bg:#f6fafc; --line:#e2ebf0; --white:#fff;
+  --r:18px; --sh:0 18px 50px -22px rgba(18,38,52,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.65;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{color:var(--navy);line-height:1.18;font-weight:800;letter-spacing:-.02em}
+.wrap{width:min(1200px,92%);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-d)}
+.eyebrow::before{content:"";width:22px;height:2px;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:2px}
+.sec{padding:100px 0}
+.sec-head{max-width:720px;margin-bottom:54px}
+.sec-head.c{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head.c .eyebrow{justify-content:center}
+.sec-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin:12px 0 16px}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:700;font-size:.98rem;cursor:pointer;border:0;transition:.3s;font-family:inherit}
+.btn svg{width:19px;height:19px}
+.btn-p{background:var(--blue);color:#fff;box-shadow:0 12px 28px -12px rgba(26,163,220,.8)}
+.btn-p:hover{background:var(--blue-d);transform:translateY(-2px)}
+.btn-o{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-o:hover{border-color:var(--blue);color:var(--blue-d);transform:translateY(-2px)}
+
+/* HEADER */
+header{position:fixed;inset:0 0 auto;z-index:60;transition:.35s}
+header .bar{display:flex;align-items:center;justify-content:space-between;height:84px}
+header.sc{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-shadow:0 8px 30px -18px rgba(18,38,52,.35)}
+header.sc .bar{height:72px}
+.logo img{height:52px;width:auto;transition:.35s}
+header.sc .logo img{height:44px}
+nav ul{display:flex;gap:6px;list-style:none}
+nav a{padding:10px 16px;border-radius:999px;font-weight:600;color:var(--navy);font-size:.96rem;transition:.25s;position:relative}
+nav a:hover{color:var(--blue-d)}
+nav a.on{color:var(--blue-d);background:var(--blue-l)}
+.h-cta{display:flex;align-items:center;gap:14px}
+.h-cta .btn{padding:12px 22px}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--navy);border-radius:2px;transition:.3s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:29px}
+.burger.x span:nth-child(1){top:22px;transform:rotate(45deg)}.burger.x span:nth-child(2){opacity:0}.burger.x span:nth-child(3){top:22px;transform:rotate(-45deg)}
+
+/* PAGES */
+.page{display:none}
+.page.show{display:block}
+
+/* HERO */
+.hero{position:relative;padding:150px 0 90px;background:radial-gradient(900px 500px at 85% 20%,#e3f4fb 0%,transparent 60%),radial-gradient(700px 400px at 0% 100%,#eef7e3 0%,transparent 60%),var(--bg);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(2.3rem,4.6vw,3.7rem);margin:18px 0 22px}
+.hero h1 .hl{background:linear-gradient(90deg,var(--blue),var(--green-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:1.15rem;max-width:540px;color:var(--text)}
+.hero .lead b{color:var(--navy)}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin:34px 0 34px}
+.hero-grid>div{min-width:0}
+.hero-chips .trk{display:flex;flex-wrap:wrap;gap:10px}
+.chip.dup{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:.88rem;font-weight:600;color:var(--navy)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.hero-img{position:relative}
+.hero-img .ph{border-radius:28px;overflow:hidden;box-shadow:var(--sh);aspect-ratio:4/3.4;position:relative}
+.hero-img .ph img{width:100%;height:100%;object-fit:cover;animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08) translateX(-2%)}}
+.float{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--sh);padding:14px 18px;display:flex;align-items:center;gap:12px;font-weight:700;color:var(--navy);font-size:.92rem;animation:fl 5s ease-in-out infinite}
+.float small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+.float .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+.float .ic svg{width:22px;height:22px}
+.f1{left:-34px;bottom:44px}.f1 .ic{background:#eef7e3;color:var(--green-d)}
+.f2{right:-22px;top:34px;animation-delay:-2.5s}.f2 .ic{background:var(--blue-l);color:var(--blue-d)}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.tri{position:absolute;pointer-events:none;z-index:1;opacity:.55}
+.tri svg{width:100%;height:100%}
+.t1{width:120px;height:120px;top:110px;left:46%;animation:spin 26s linear infinite}
+.t2{width:70px;height:70px;bottom:60px;left:4%;animation:spin 20s linear infinite reverse}
+.t3{width:54px;height:54px;top:200px;right:3%;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* page hero (inner) */
+.phero{padding:150px 0 70px;background:radial-gradient(800px 400px at 90% 0%,#e3f4fb 0%,transparent 60%),var(--bg);position:relative;overflow:hidden}
+.phero h1{font-size:clamp(2.1rem,4vw,3.2rem);margin:14px 0 16px;max-width:820px}
+.phero p{max-width:680px;font-size:1.1rem}
+.crumbs{font-size:.88rem;color:var(--muted);margin-bottom:6px}
+.crumbs a{color:var(--blue-d);font-weight:600}
+
+/* intro */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.intro-img{position:relative}
+.intro-img img{border-radius:24px;box-shadow:var(--sh);aspect-ratio:4/3.3;object-fit:cover;width:100%}
+.intro-img .badge{position:absolute;right:-20px;bottom:-26px;background:var(--navy);color:#fff;border-radius:20px;padding:22px 26px;max-width:250px;box-shadow:var(--sh)}
+.intro-img .badge b{display:block;font-size:1.05rem;margin-bottom:4px}
+.intro-img .badge span{font-size:.88rem;opacity:.8}
+.intro p+p{margin-top:16px}
+.checks{list-style:none;display:grid;gap:10px;margin-top:26px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:var(--navy)}
+.checks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* service cards */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.4s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px);box-shadow:var(--sh);border-color:transparent}
+.card .im{aspect-ratio:16/10;overflow:hidden;position:relative}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.card:hover .im img{transform:scale(1.07)}
+.card .im .tag{position:absolute;left:16px;top:16px;background:#fff;color:var(--navy);font-weight:700;font-size:.78rem;padding:6px 12px;border-radius:999px}
+.card .bd{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:1.35rem;margin-bottom:14px}
+.card ul{list-style:none;display:grid;gap:8px;margin-bottom:22px;flex:1}
+.card li{display:flex;gap:10px;font-size:.95rem}
+.card li::before{content:"";flex:none;width:7px;height:7px;border-radius:2px;transform:rotate(45deg);margin-top:9px;background:var(--blue)}
+.card:nth-child(2) li::before{background:var(--green)}
+.card:nth-child(3) li::before{background:var(--red)}
+.more{font-weight:700;color:var(--blue-d);display:inline-flex;align-items:center;gap:8px}
+.more svg{width:18px;height:18px;transition:.3s}
+.more:hover svg{transform:translateX(5px)}
+
+/* diff */
+.diff{background:var(--navy);color:#c9d6de;position:relative;overflow:hidden}
+.diff h2,.diff h3{color:#fff}
+.diff .sec-head p{color:#9fb2bf}
+.diff .eyebrow{color:var(--green)}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative;z-index:2}
+.dbox{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:32px 28px;transition:.4s}
+.dbox:hover{background:rgba(255,255,255,.09);transform:translateY(-6px)}
+.dbox .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px}
+.dbox .ic svg{width:28px;height:28px}
+.dbox:nth-child(1) .ic{background:rgba(26,163,220,.18);color:var(--blue)}
+.dbox:nth-child(2) .ic{background:rgba(238,59,59,.16);color:#ff6b6b}
+.dbox:nth-child(3) .ic{background:rgba(140,198,63,.18);color:var(--green)}
+.dbox h3{font-size:1.25rem;margin-bottom:10px}
+.diff .tri{opacity:.25}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{position:relative;padding:30px 24px;background:var(--bg);border-radius:22px;border:1px solid var(--line);transition:.4s}
+.step:hover{background:#fff;box-shadow:var(--sh)}
+.step::before{counter-increment:s;content:"0" counter(s);font-size:2.6rem;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--blue),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:16px}
+.step h4{font-size:1.08rem;margin-bottom:8px}
+.step p{font-size:.94rem}
+
+/* usluge page */
+.subnav{position:sticky;top:72px;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.subnav .wrap{display:flex;gap:10px;padding:14px 0;overflow-x:auto}
+.subnav a{flex:none;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:.92rem;color:var(--navy);transition:.25s}
+.subnav a:hover{border-color:var(--blue);color:var(--blue-d)}
+.srv{padding:90px 0;scroll-margin-top:140px}
+.srv:nth-of-type(even){background:var(--bg)}
+.srv-top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:50px}
+.srv-top img{border-radius:24px;box-shadow:var(--sh);aspect-ratio:4/3;object-fit:cover;width:100%}
+.srv-top h2{font-size:clamp(1.8rem,3.2vw,2.5rem);margin:12px 0 16px}
+.srv-top h3{font-size:1.15rem;margin:22px 0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills span{padding:8px 14px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:.86rem;font-weight:600;color:var(--navy)}
+.srv:nth-of-type(even) .pills span{background:#fff}
+.feat-t{font-size:1.4rem;margin-bottom:22px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px;transition:.35s}
+.feat:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+.feat b{display:block;color:var(--navy);margin-bottom:6px;font-size:1rem}
+.feat p{font-size:.92rem}
+.feat .n{width:34px;height:34px;border-radius:10px;background:var(--blue-l);color:var(--blue-d);display:grid;place-items:center;font-weight:800;font-size:.85rem;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.box h4{font-size:1.15rem;margin-bottom:14px}
+.box ol{padding-left:0;list-style:none;display:grid;gap:12px;counter-reset:o}
+.box ol li{position:relative;padding-left:40px;font-size:.94rem}
+.box ol li::before{counter-increment:o;content:counter(o);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;font-size:.8rem;display:grid;place-items:center}
+.box ol li b{color:var(--navy)}
+
+/* o nama */
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px}
+.val{padding:26px 22px;border-radius:20px;background:var(--bg);border:1px solid var(--line);text-align:center;transition:.35s}
+.val:hover{transform:translateY(-5px);background:#fff;box-shadow:var(--sh)}
+.val .ic{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--blue-d);box-shadow:0 8px 20px -10px rgba(18,38,52,.3)}
+.val .ic svg{width:26px;height:26px}
+.val b{color:var(--navy);display:block;line-height:1.35}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:20px}
+.rev{position:relative;padding:14px 14px 0 0}
+.rev::before{content:"";position:absolute;inset:26px -6px -14px 18px;background:linear-gradient(135deg,var(--green),var(--green-d));border-radius:24px;transform:rotate(4deg);z-index:0}
+.rev .in{position:relative;z-index:1;background:#fff;border-radius:22px;padding:30px 28px;box-shadow:var(--sh);height:100%;display:flex;flex-direction:column}
+.stars{display:flex;gap:3px;color:#f5b301;margin-bottom:14px}
+.stars svg{width:18px;height:18px}
+.rev p{font-size:.98rem;flex:1}
+.rev .rm{background:none;border:0;color:var(--blue-d);font-weight:700;cursor:pointer;font-family:inherit;font-size:.92rem;margin-top:10px;align-self:flex-start;padding:0}
+.rev .who{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.rev .av{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.rev .who b{color:var(--navy);display:block;line-height:1.2}
+.rev .who small{color:var(--muted)}
+.qmark{position:absolute;right:24px;top:20px;font-size:4rem;line-height:1;color:var(--blue-l);font-weight:800;z-index:2}
+
+/* saveti */
+.blog{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.post{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:.9fr 1.1fr;cursor:pointer;transition:.4s;text-align:left;font-family:inherit;color:inherit;padding:0}
+.post:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+.post .im{overflow:hidden}
+.post .im img{width:100%;height:100%;object-fit:cover;transition:.7s;min-height:240px}
+.post:hover .im img{transform:scale(1.07)}
+.post .bd{padding:28px 26px;display:flex;flex-direction:column}
+.post .cat{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--green-d);margin-bottom:10px}
+.post h3{font-size:1.2rem;margin-bottom:10px}
+.post p{font-size:.93rem;color:var(--muted);flex:1}
+.post .more{margin-top:16px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(10,24,34,.6);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:.3s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal .mb{background:#fff;border-radius:26px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:44px 44px 40px;position:relative;transform:translateY(30px) scale(.97);transition:.35s}
+.modal.open .mb{transform:none}
+.modal .x{position:sticky;top:0;float:right;margin:-20px -20px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);cursor:pointer;font-size:1.4rem;color:var(--navy);z-index:3}
+.modal h2{font-size:1.75rem;margin-bottom:18px;padding-right:30px}
+.modal h3{font-size:1.15rem;margin:24px 0 8px}
+.modal p{margin-bottom:12px}
+.modal ul{margin:6px 0 14px 20px}
+.modal li{margin-bottom:5px}
+.modal .mcta{margin-top:26px;padding:22px;border-radius:18px;background:var(--blue-l);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.modal .mcta b{color:var(--navy)}
+.rev-modal .stars{margin-bottom:16px}
+
+/* kontakt */
+.kgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.kinfo{display:grid;gap:16px}
+.ki{display:flex;gap:16px;padding:22px;border-radius:20px;background:var(--bg);border:1px solid var(--line);transition:.3s}
+.ki:hover{background:#fff;box-shadow:var(--sh)}
+.ki .ic{width:50px;height:50px;border-radius:14px;flex:none;display:grid;place-items:center;background:#fff;color:var(--blue-d);box-shadow:0 8px 20px -12px rgba(18,38,52,.35)}
+.ki .ic svg{width:23px;height:23px}
+.ki small{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--muted)}
+.ki b,.ki a{color:var(--navy);font-weight:700;display:block}
+.ki a:hover{color:var(--blue-d)}
+.form{background:#fff;border-radius:26px;padding:40px;box-shadow:var(--sh);border:1px solid var(--line)}
+.form h3{font-size:1.6rem;margin-bottom:6px}
+.form>p{color:var(--muted);margin-bottom:26px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-weight:700;font-size:.88rem;color:var(--navy);margin-bottom:7px}
+.fg input,.fg select,.fg textarea{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);font-family:inherit;font-size:.97rem;color:var(--navy);background:var(--bg);transition:.25s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:0;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(26,163,220,.12)}
+.fg textarea{min-height:130px;resize:vertical}
+.agree{display:flex;gap:10px;font-size:.88rem;margin:6px 0 22px;align-items:flex-start}
+.agree input{margin-top:4px;accent-color:var(--blue)}
+.agree a{color:var(--blue-d);font-weight:700}
+.form .btn{width:100%}
+.fmsg{margin-top:16px;padding:14px 18px;border-radius:14px;font-weight:600;display:none}
+.fmsg.ok{display:block;background:#eef7e3;color:#3f6d12}
+.fmsg.err{display:block;background:#fdecec;color:#a42323}
+.map{display:block;position:relative;margin-top:40px;border-radius:24px;overflow:hidden;border:1px solid var(--line);height:380px}
+.map img{width:100%;height:100%;object-fit:cover;transition:.8s}
+.map:hover img{transform:scale(1.04)}
+.mcard{position:absolute;left:24px;top:24px;background:#fff;border-radius:18px;padding:16px 20px;display:flex;gap:14px;align-items:center;box-shadow:var(--sh);max-width:calc(100% - 48px)}
+.mcard .ic{width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.mcard .ic svg{width:22px;height:22px}
+.mcard b{display:block;color:var(--navy)}
+.mcard small{display:block;color:var(--muted);font-size:.86rem}
+.mcard em{display:block;font-style:normal;font-weight:700;color:var(--blue-d);font-size:.9rem;margin-top:4px}
+@media(max-width:680px){.map{height:300px}.mcard{left:12px;right:12px;top:12px;max-width:none;padding:12px 14px}}
+
+/* legal */
+.legal{max-width:820px}
+.legal h2{font-size:1.35rem;margin:34px 0 10px}
+.legal p,.legal li{margin-bottom:10px}
+.legal ul{padding-left:22px}
+
+/* FOOTER wow */
+footer{background:var(--navy);color:#b8c8d2;position:relative;overflow:hidden}
+.fcall{padding:100px 0 80px;position:relative;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.fcall .glow{position:absolute;width:700px;height:700px;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none}
+.fcall .g1{background:var(--blue);left:-250px;top:-300px}
+.fcall .g2{background:var(--green);right:-260px;bottom:-380px;opacity:.25}
+.fcall .eyebrow{color:var(--green);justify-content:center}
+.fcall h2{color:#fff;font-size:clamp(2.2rem,5vw,4rem);margin:16px auto 18px;max-width:900px}
+.fcall p{max-width:600px;margin:0 auto 38px;font-size:1.1rem}
+.bigphone{display:inline-flex;align-items:center;gap:18px;padding:16px 34px 16px 16px;border-radius:999px;background:#fff;color:var(--navy);font-weight:800;font-size:clamp(1.3rem,2.6vw,2rem);transition:.35s;position:relative;z-index:2}
+.bigphone:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 26px 60px -20px rgba(26,163,220,.7)}
+.bigphone .pi{width:62px;height:62px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;position:relative}
+.bigphone .pi::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--blue);animation:ring 2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.bigphone .pi svg{width:28px;height:28px}
+.fcall .alt{margin-top:24px;display:flex;justify-content:center;gap:12px 28px;flex-wrap:wrap;position:relative;z-index:2}
+.fcall .alt a{color:#fff;font-weight:600;opacity:.85;display:inline-flex;align-items:center;gap:8px}
+.fcall .alt a:hover{opacity:1;color:var(--green)}
+.fcall .alt svg{width:18px;height:18px}
+.fcall .tri{opacity:.3}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding:64px 0 50px}
+.fgrid img{height:50px;width:auto;margin-bottom:18px}
+.fgrid h4{color:#fff;font-size:1rem;margin-bottom:16px}
+.fgrid ul{list-style:none;display:grid;gap:9px}
+.fgrid a:hover{color:var(--green)}
+.fgrid p{font-size:.94rem}
+.fbot{border-top:1px solid rgba(255,255,255,.08);padding:22px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.86rem}
+.fbot a:hover{color:#fff}
+
+/* floating phone */
+.fphone{position:fixed;right:22px;bottom:22px;z-index:90;width:62px;height:62px;border-radius:50%;background:#25c15a;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(37,193,90,.8);transition:.3s}
+.fphone:hover{transform:scale(1.08)}
+.fphone svg{width:28px;height:28px;animation:wig 3s ease-in-out infinite}
+.fphone::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25c15a;animation:ring 2s ease-out infinite;z-index:-1}
+@keyframes wig{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-14deg)}88%{transform:rotate(14deg)}92%{transform:rotate(-10deg)}96%{transform:rotate(8deg)}}
+
+/* page transition */
+.trans{position:fixed;inset:0;z-index:300;pointer-events:none;display:grid;place-items:center}
+.trans .pn{position:absolute;inset:0;background:#fff;transform:scaleY(0);transform-origin:bottom}
+.trans .pn.b{background:linear-gradient(135deg,var(--blue),var(--green));}
+.trans img{position:relative;width:230px;opacity:0;transform:scale(.85);transition:.35s}
+.trans.on .pn.b{animation:pin .9s cubic-bezier(.7,0,.3,1) forwards}
+.trans.on .pn.w{animation:pin .9s cubic-bezier(.7,0,.3,1) .08s forwards}
+.trans.on img{opacity:1;transform:none;transition-delay:.25s}
+.trans.out .pn{animation:pout .7s cubic-bezier(.7,0,.3,1) forwards;transform-origin:top;transform:scaleY(1)}
+.trans.out .pn.b{animation-delay:.08s}
+.trans.out img{opacity:0;transition-delay:0s}
+@keyframes pin{to{transform:scaleY(1)}}
+@keyframes pout{to{transform:scaleY(0)}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* RESPONSIVE */
+@media(max-width:1080px){
+  nav{position:fixed;top:0;right:0;height:100vh;width:min(340px,86%);background:#fff;box-shadow:-20px 0 60px -20px rgba(18,38,52,.35);transform:translateX(105%);transition:.45s cubic-bezier(.7,0,.3,1);padding:100px 26px 30px;z-index:55}
+  nav.open{transform:none}
+  nav ul{flex-direction:column;gap:6px}
+  nav a{display:block;padding:14px 18px;font-size:1.08rem}
+  .burger{display:block;z-index:70}
+  .h-cta .btn{display:none}
+  .hero-grid,.intro,.srv-top,.kgrid{grid-template-columns:1fr}
+  .svc,.dgrid{grid-template-columns:1fr 1fr}
+  .steps,.vals{grid-template-columns:1fr 1fr}
+  .feats{grid-template-columns:1fr 1fr}
+  .revs{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
+  .blog{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  body{font-size:16px}
+  .sec,.srv{padding:70px 0}
+  .hero{padding:118px 0 60px;text-align:center}
+  .hero .lead{margin:0 auto}
+  .hero .eyebrow{justify-content:center}
+  .hero-btns{flex-direction:column}
+  .hero-btns .btn{width:100%}
+  .hero-chips{overflow:hidden;margin:0 -4%;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .hero-chips .trk{flex-wrap:nowrap;width:max-content;padding-right:10px;animation:mq 16s linear infinite}
+  .chip.dup{display:inline-flex}
+  .chip{flex:none;white-space:nowrap}
+  @keyframes mq{to{transform:translateX(calc(-100% / 3))}}
+  .hero-img{margin-top:10px}
+  .f1{left:8px;bottom:-20px}.f2{right:8px;top:-18px}
+  .phero{padding:118px 0 50px}
+  .svc,.dgrid,.steps,.vals,.feats,.two,.fr{grid-template-columns:1fr}
+  .intro-img .badge{right:10px;bottom:-24px}
+  .post{grid-template-columns:1fr}
+  .post .im img{min-height:0;aspect-ratio:16/9}
+  .form{padding:28px 22px}
+  .btn{width:100%}
+  .more{width:auto}
+  .bigphone{padding:12px 24px 12px 12px;gap:12px}
+  .bigphone .pi{width:50px;height:50px}
+  .fgrid{grid-template-columns:1fr;gap:30px}
+  .fbot{justify-content:center;text-align:center}
+  .modal .mb{padding:34px 22px 28px}
+  .modal .mcta .btn{width:100%}
+  .logo img{height:44px}
+  .hero .tri,.phero .tri{display:none}
+  .rev::before{right:0}
+  .fphone{right:16px;bottom:16px;width:58px;height:58px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6l8-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19c3-4 6-6 10-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z M9 4v14 M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5M9 4l3 2 3-2M9 20l3-2 3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+    <symbol id="tri" viewBox="0 0 100 100"><path d="M10 15 L90 30 L35 90 Z" fill="none" stroke-width="5" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a href="#pocetna" class="logo" data-go="pocetna"><img src="assets/logo.png" alt="EMICOOL klimatizacija i ventilacija"></a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#pocetna" data-go="pocetna">Početna</a></li>
+        <li><a href="#usluge" data-go="usluge">Usluge</a></li>
+        <li><a href="#o-nama" data-go="o-nama">O nama</a></li>
+        <li><a href="#saveti" data-go="saveti">Saveti</a></li>
+        <li><a href="#kontakt" data-go="kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <div class="h-cta">
+      <a href="tel:+381646728033" class="btn btn-p"><svg><use href="#i-phone"/></svg>Pozovite nas</a>
+      <button class="burger" id="burger" aria-label="Meni"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= POČETNA ================= -->
+<section class="page" data-page="pocetna">
+  <div class="hero">
+    <div class="tri t1"><svg><use href="#tri" stroke="#1aa3dc"/></svg></div>
+    <div class="tri t2"><svg><use href="#tri" stroke="#8cc63f"/></svg></div>
+    <div class="tri t3"><svg><use href="#tri" stroke="#ee3b3b"/></svg></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow rv">Klima servis EMICOOL</span>
+        <h1 class="rv d1">Klimatizacija, <span class="hl">kuhinjska i prostorna ventilacija</span></h1>
+        <p class="lead rv d2">Tražite stručnjake za montažu, popravku, demontažu ili čišćenje klima uređaja? <b>Na pravom ste mestu!</b></p>
+        <div class="hero-btns rv d3">
+          <a href="tel:+381646728033" class="btn btn-p"><svg><use href="#i-phone"/></svg>Pozovite nas</a>
+          <a href="#usluge" data-go="usluge" class="btn btn-o">Naše usluge<svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="hero-chips rv d3"><div class="trk"><span class="chip"><i></i>Ugradnja svih brendova</span><span class="chip"><i></i>Sertifikovan servis</span><span class="chip"><i></i>Radimo na čitavoj teritoriji Srbije</span><span class="chip dup" aria-hidden="true"><i></i>Ugradnja svih brendova</span><span class="chip dup" aria-hidden="true"><i></i>Sertifikovan servis</span><span class="chip dup" aria-hidden="true"><i></i>Radimo na čitavoj teritoriji Srbije</span><span class="chip dup" aria-hidden="true"><i></i>Ugradnja svih brendova</span><span class="chip dup" aria-hidden="true"><i></i>Sertifikovan servis</span><span class="chip dup" aria-hidden="true"><i></i>Radimo na čitavoj teritoriji Srbije</span></div></div>
+      </div>
+      <div class="hero-img rv d2">
+        <div class="ph"><img src="assets/klima.webp" alt="Čišćenje i dezinfekcija klima uređaja"></div>
+        <div class="float f1"><span class="ic"><svg><use href="#i-shield"/></svg></span><div>Garancija<small>na uređaje i izvedene radove</small></div></div>
+        <div class="float f2"><span class="ic"><svg><use href="#i-bolt"/></svg></span><div>Brza i pouzdana<small>rešenja</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap intro">
+      <div class="intro-img rv">
+        <img src="assets/serviser.webp" alt="EMICOOL serviser">
+        <div class="badge"><b>Tu smo za Vas u svakom trenutku!</b><span>Brzo i efikasno rešavamo sve Vaše potrebe vezane za klimatizaciju i ventilaciju.</span></div>
+      </div>
+      <div class="rv d1">
+        <span class="eyebrow">EMICOOL servis za Vas</span>
+        <div class="sec-head" style="margin-bottom:20px"><h2>Kompletna podrška vašim sistemima</h2></div>
+        <p>Klimatizacija, kuhinjska ventilacija i prostorna ventilacija su oblasti u kojima je EMICOOL servis specijalizovan. Naša ponuda obuhvata montažu, popravku, demontažu i čišćenje klima uređaja, kao i kuhinjskih i prostornih ventilacija, sa ciljem očuvanja efikasnosti i dugotrajnog rada vaših uređaja.</p>
+        <p>Naš iskusni tim stručnjaka pruža brza i pouzdana rešenja, sa naglaskom na kvalitet i preciznost – od vrućih letnjih dana do hladnih zimskih noći.</p>
+        <ul class="checks">
+          <li>Montaža, popravka, demontaža i čišćenje</li>
+          <li>Garancija na uređaje i izvedene radove</li>
+          <li>Izdavanje potvrde o izvedenim radovima</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--bg)">
+    <div class="wrap">
+      <div class="sec-head c rv">
+        <span class="eyebrow">Usluge</span>
+        <h2>Šta radi servis EMICOOL</h2>
+        <p>Izaberite nas za svog partnera u oblasti kuhinjske ventilacije, klimatizacije i prostorne ventilacije i uživajte u udobnom ambijentu tokom čitave godine.</p>
+      </div>
+      <div class="svc">
+        <article class="card rv">
+          <div class="im"><img src="assets/hauba.webp" alt="Kuhinjska ventilacija"><span class="tag">Kuhinjska ventilacija</span></div>
+          <div class="bd">
+            <h3>Kuhinjska ventilacija</h3>
+            <ul><li>Čišćenje kuhinjskih napa</li><li>Čišćenje motora, filtera i kanala</li><li>Odmašćivanje i dezinfekcija</li><li>Kontrola automatike</li><li>Izdavanje potvrde o izvedenim radovima</li></ul>
+            <a href="#usluge/kuhinjska" data-go="usluge" data-anchor="kuhinjska" class="more">Saznajte više<svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="card rv d1">
+          <div class="im"><img src="assets/freon.webp" alt="Klimatizacija"><span class="tag">Klimatizacija</span></div>
+          <div class="bd">
+            <h3>Klimatizacija</h3>
+            <ul><li>Ugradnja svih brendova</li><li>Popravka</li><li>Servis (čišćenje, dezinfekcija, freon, kontrola rada)</li><li>Demontaža i izmeštanje</li><li>Planiranje i savetovanje</li></ul>
+            <a href="#usluge/klimatizacija" data-go="usluge" data-anchor="klimatizacija" class="more">Saznajte više<svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="card rv d2">
+          <div class="im"><img src="assets/kanali.webp" alt="Prostorna ventilacija"><span class="tag">Prostorna ventilacija</span></div>
+          <div class="bd">
+            <h3>Prostorna ventilacija</h3>
+            <ul><li>Ugradnja i popravka</li><li>Čišćenje (motora, rešetke, kanala)</li><li>Dezinfekcija</li><li>Planiranje i projektovanje</li><li>Podešavanje protoka ravnomerno na svim rešetkama</li></ul>
+            <a href="#usluge/prostorna" data-go="usluge" data-anchor="prostorna" class="more">Saznajte više<svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec diff">
+    <div class="tri t1" style="left:auto;right:6%;top:60px"><svg><use href="#tri" stroke="#1aa3dc"/></svg></div>
+    <div class="tri t2" style="bottom:40px"><svg><use href="#tri" stroke="#8cc63f"/></svg></div>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Zašto EMICOOL</span>
+        <h2>Ono po čemu smo drugačiji od svih</h2>
+        <p>U okviru naše usluge montaže klima uređaja, nudimo:</p>
+      </div>
+      <div class="dgrid">
+        <div class="dbox rv"><div class="ic"><svg><use href="#i-target"/></svg></div><h3>Određivanje lokacije</h3><p>Tačno određivanje lokacije i pravilno postavljanje uređaja za maksimalnu efikasnost rada.</p></div>
+        <div class="dbox rv d1"><div class="ic"><svg><use href="#i-shield"/></svg></div><h3>Sigurnosne mere</h3><p>Garantovanje ispravnosti električnih instalacija i stabilnosti celokupnog sistema.</p></div>
+        <div class="dbox rv d2"><div class="ic"><svg><use href="#i-leaf"/></svg></div><h3>Ekološki fokus</h3><p>Primena visokokvalitetnih ekoloških materijala i održivih metoda tokom ugradnje.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head c rv">
+        <span class="eyebrow">Kako radimo</span>
+        <h2>Šta obuhvata ugradnja klime?</h2>
+        <p>Naša firma nudi celovit proces ugradnje, od savetovanja o najboljem rešenju do same instalacije.</p>
+      </div>
+      <div class="steps">
+        <div class="step rv"><h4>Konsultacije i izbor uređaja</h4><p>Pomoći ćemo vam da odaberete klima uređaj prema vašim potrebama i prostoru.</p></div>
+        <div class="step rv d1"><h4>Priprema prostora</h4><p>Detaljna procena prostora pre instalacije. Izbor mesta za unutrašnju i spoljašnju jedinicu.</p></div>
+        <div class="step rv d2"><h4>Instalacija uređaja</h4><p>Pravilno postavljanje jedinica, povezivanje kablova i cevi uz minimalan vizuelni uticaj.</p></div>
+        <div class="step rv d3"><h4>Testiranje i puštanje u rad</h4><p>Testiramo uređaj da bi radio besprekorno.</p></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= USLUGE ================= -->
+<section class="page" data-page="usluge">
+  <div class="phero">
+    <div class="tri t3"><svg><use href="#tri" stroke="#8cc63f"/></svg></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="#pocetna" data-go="pocetna">Početna</a> / Usluge</div>
+      <span class="eyebrow">Usluge</span>
+      <h1>Klimatizacija, kuhinjska i prostorna ventilacija</h1>
+      <p>Bilo da je u pitanju instalacija novog uređaja ili održavanje postojećeg sistema, garantujemo besprekornu funkcionalnost kroz sve godišnje periode.</p>
+    </div>
+  </div>
+  <div class="subnav"><div class="wrap">
+    <a href="#usluge/kuhinjska" data-anchor="kuhinjska">Kuhinjska ventilacija</a>
+    <a href="#usluge/klimatizacija" data-anchor="klimatizacija">Klimatizacija</a>
+    <a href="#usluge/prostorna" data-anchor="prostorna">Prostorna ventilacija</a>
+  </div></div>
+
+  <section class="srv" id="kuhinjska">
+    <div class="wrap">
+      <div class="srv-top">
+        <div class="rv">
+          <span class="eyebrow">Održavanje kuhinjske ventilacije</span>
+          <h2>Kuhinjska ventilacija</h2>
+          <p>Redovan pregled i održavanje kuhinjskih napa nisu samo preporuka, već su ključni za očuvanje efikasnosti sistema i sigurnosti vašeg prostora. Pravovremenim servisiranjem kuhinjskih napa osiguravate nesmetan rad ventilacije, sprečavate nakupljanje masti i drugih nečistoća, te smanjujete rizik od požara i smrada.</p>
+          <div class="pills"><span>Čišćenje kuhinjskih napa</span><span>Čišćenje motora</span><span>Čišćenje filtera</span><span>Čišćenje kanala</span><span>Odmašćivanje</span><span>Dezinfekcija</span><span>Kontrola automatike</span><span>Sertifikovan servis</span><span>Izdavanje potvrde o izvedenim radovima</span></div>
+        </div>
+        <img class="rv d1" src="assets/hauba.webp" alt="Čišćenje kuhinjske nape">
+      </div>
+      <h3 class="feat-t rv">Šta obuhvata naš kompletan servis?</h3>
+      <div class="feats">
+        <div class="feat rv"><div class="n">01</div><b>Temeljno čišćenje i dezinfekcija kuhinjskih napa</b><p>Uklanjanje masti, prljavštine i nepoželjnih mirisa.</p></div>
+        <div class="feat rv d1"><div class="n">02</div><b>Provera sistema odvoda kuhinjskih napa</b><p>Obezbeđivanje pravilnog funkcionisanja ventilacije i sprečavanje blokada.</p></div>
+        <div class="feat rv d2"><div class="n">03</div><b>Detaljna inspekcija elektronike i mehaničkih delova</b><p>Osiguranje pouzdanog rada svih komponenti.</p></div>
+        <div class="feat rv"><div class="n">04</div><b>Zamena i čišćenje filtera kuhinjskih napa</b><p>Produžavanje efikasnosti sistema i poboljšanje kvaliteta vazduha.</p></div>
+        <div class="feat rv d1"><div class="n">05</div><b>Provera ventilacionih otvora i kanala</b><p>Sprečavanje zagušenja i oštećenja sistema.</p></div>
+        <div class="feat rv d2"><div class="n">06</div><b>Podmazivanje pokretnih delova</b><p>Smanjenje buke i osiguranje dugotrajnog rada.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="srv" id="klimatizacija">
+    <div class="wrap">
+      <div class="srv-top">
+        <div class="rv">
+          <span class="eyebrow">Ugradnja klime, demontaža i servis</span>
+          <h2>Klimatizacija</h2>
+          <p>Bilo da se radi o domu, kancelariji ili industrijskom objektu, kvalitetna ugradnja, demontaža i efikasan servis su ključni za dugotrajan rad klima uređaja. Profesionalne usluge ne samo da osiguravaju dugotrajan rad, već i smanjuju troškove energije, poboljšavaju kvalitet vazduha i čuvaju zdravlje.</p>
+          <div class="pills"><span>Ugradnja svih brendova</span><span>Popravka</span><span>Servis (čišćenje, dezinfekcija, freon, kontrola rada)</span><span>Komercijalni program</span><span>Demontaža i izmeštanje</span><span>Garancija na uređaje i izvedene radove</span><span>Planiranje</span><span>Savetovanje</span></div>
+        </div>
+        <img class="rv d1" src="assets/freon.webp" alt="Servis klima uređaja">
+      </div>
+      <div class="two">
+        <div class="box rv">
+          <h4>Šta obuhvata ugradnja klime?</h4>
+          <ol>
+            <li><b>Konsultacije i izbor uređaja:</b> pomoći ćemo vam da odaberete klima uređaj prema vašim potrebama i prostoru.</li>
+            <li><b>Priprema prostora:</b> detaljna procena prostora pre instalacije. Izbor mesta za unutrašnju i spoljašnju jedinicu.</li>
+            <li><b>Instalacija uređaja:</b> pravilno postavljanje jedinica, povezivanje kablova i cevi uz minimalan vizuelni uticaj.</li>
+            <li><b>Testiranje i puštanje u rad:</b> testiramo uređaj da bi radio besprekorno.</li>
+          </ol>
+        </div>
+        <div class="box rv d1">
+          <h4>Kako izgleda proces demontaže?</h4>
+          <ol>
+            <li><b>Priprema za demontažu:</b> naši stručnjaci proveravaju sve sisteme i pripremaju prostor za sigurno uklanjanje uređaja.</li>
+            <li><b>Sigurno uklanjanje uređaja:</b> pažljivo isključivanje svih napajanja, uklanjanje sistema za odvod kondenzovane vode i skidanje spoljne i unutrašnje jedinice.</li>
+            <li><b>Ekološko odlaganje:</b> svi delovi klima uređaja se pravilno odlažu u skladu sa ekološkim normama i standardima.</li>
+            <li><b>Inspekcija prostora:</b> nakon skidanja uređaja, prostor se proverava kako bi se osiguralo da nisu nastale nikakve štete.</li>
+          </ol>
+        </div>
+      </div>
+      <h3 class="feat-t rv" style="margin-top:50px">Šta obuhvata naš kompletan servis?</h3>
+      <div class="feats">
+        <div class="feat rv"><div class="n">01</div><b>Temeljno čišćenje i dezinfekcija</b><p>Eliminacija prljavštine, prašine i bakterija.</p></div>
+        <div class="feat rv d1"><div class="n">02</div><b>Provera freona i dopuna</b><p>Očuvanje idealnih performansi rashladnog sistema.</p></div>
+        <div class="feat rv d2"><div class="n">03</div><b>Detaljna inspekcija elektronike i mehaničkih delova</b><p>Osiguranje pouzdanog rada svih komponenti.</p></div>
+        <div class="feat rv"><div class="n">04</div><b>Zamena i čišćenje filtera</b><p>Garantujemo svež i zdrav vazduh u vašem prostoru.</p></div>
+        <div class="feat rv d1"><div class="n">05</div><b>Podmazivanje ležajeva</b><p>Produžavanje životnog veka uređaja i smanjenje buke.</p></div>
+        <div class="feat rv d2"><div class="n">06</div><b>Provera pritiska i curenja</b><p>Sprečavanje gubitka efikasnosti i mogućih oštećenja.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="srv" id="prostorna">
+    <div class="wrap">
+      <div class="srv-top">
+        <div class="rv">
+          <span class="eyebrow">Ventilacioni sistemi</span>
+          <h2>Prostorna ventilacija</h2>
+          <p>Ventilacioni sistemi omogućavaju uklanjanje zagađivača poput prašine, hemikalija, mirisa i alergena, dok istovremeno zamenjuju ustajali vazduh svežim spoljnim. Da bi se obezbedio optimalan učinak sistema, neophodno je redovno čišćenje, zamena filtera i inspekcija ventilacionih kanala.</p>
+          <div class="pills"><span>Ugradnja</span><span>Popravka</span><span>Čišćenje (motora, rešetke, kanala)</span><span>Dezinfekcija</span><span>Planiranje</span><span>Projektovanje</span><span>Podešavanje protoka ravnomerno na svim rešetkama specijalnim alatima</span></div>
+        </div>
+        <img class="rv d1" src="assets/cevi.webp" alt="Ventilacioni kanali">
+      </div>
+      <h3 class="feat-t rv">Šta obuhvata naš kompletan servis?</h3>
+      <div class="feats">
+        <div class="feat rv"><div class="n">01</div><b>Temeljno čišćenje i dezinfekcija</b><p>Uklanjanje prašine, prljavštine i bakterija iz ventilacionih kanala.</p></div>
+        <div class="feat rv d1"><div class="n">02</div><b>Provera sistema odvodnje i protoka vazduha</b><p>Obezbeđivanje pravilnog funkcionisanja ventilacije i sprečavanje blokada.</p></div>
+        <div class="feat rv d2"><div class="n">03</div><b>Detaljna inspekcija elektronike i mehaničkih delova</b><p>Osiguranje pouzdanog rada svih komponenti.</p></div>
+        <div class="feat rv"><div class="n">04</div><b>Zamena i čišćenje filtera</b><p>Poboljšanje kvaliteta vazduha i produžavanje efikasnosti sistema.</p></div>
+        <div class="feat rv d1"><div class="n">05</div><b>Provera ventilacionih otvora i kanala</b><p>Sprečavanje zagušenja i oštećenja sistema.</p></div>
+        <div class="feat rv d2"><div class="n">06</div><b>Podmazivanje pokretnih delova</b><p>Smanjenje buke i osiguranje dugotrajnog rada.</p></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= O NAMA ================= -->
+<section class="page" data-page="o-nama">
+  <div class="phero">
+    <div class="tri t3"><svg><use href="#tri" stroke="#1aa3dc"/></svg></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="#pocetna" data-go="pocetna">Početna</a> / O nama</div>
+      <span class="eyebrow">Servis EMICOOL</span>
+      <h1>Vaš pouzdani partner za klimatizaciju i ventilaciju</h1>
+      <p>Vaš pouzdani partner za ugradnju i servisiranje klima uređaja, kuhinjske ventilacije i prostorne ventilacije.</p>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap intro">
+      <div class="rv">
+        <span class="eyebrow">Zašto odabrati nas</span>
+        <div class="sec-head" style="margin-bottom:20px"><h2>Visoki standardi u svim uslugama</h2></div>
+        <p>Naš stručni tim pruža brzu i efikasnu uslugu, uključujući instalaciju, održavanje i popravke, kako bi vaša oprema uvek bila u vrhunskom stanju.</p>
+        <p>Naša firma se ponosi visokim standardima u svim uslugama koje pružamo. Kvalifikovani tim stručnjaka sa dugogodišnjim iskustvom u oblasti klimatizacije garantuje vam vrhunsku ugradnju klime, demontažu i servis klima uređaja. Osim toga, radimo sa najkvalitetnijim uređajima i materijalima.</p>
+        <p>Naš cilj je da vaš klima uređaj bude dugotrajan, efikasan i ekološki prihvatljiv.</p>
+      </div>
+      <div class="intro-img rv d1">
+        <img src="assets/kanali.webp" alt="EMICOOL tim na terenu">
+        <div class="badge"><b>Radimo na čitavoj teritoriji</b><span>Republike Srbije</span></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="vals">
+        <div class="val rv"><div class="ic"><svg><use href="#i-award"/></svg></div><b>Sertifikovan servis</b></div>
+        <div class="val rv d1"><div class="ic"><svg><use href="#i-shield"/></svg></div><b>Garancija na uređaje i izvedene radove</b></div>
+        <div class="val rv d2"><div class="ic"><svg><use href="#i-doc"/></svg></div><b>Izdavanje potvrde o izvedenim radovima</b></div>
+        <div class="val rv d3"><div class="ic"><svg><use href="#i-snow"/></svg></div><b>Ugradnja svih brendova</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--bg)">
+    <div class="wrap">
+      <div class="sec-head c rv">
+        <span class="eyebrow">Utisci klijenata</span>
+        <h2>Šta drugi govore o nama</h2>
+        <p>Naši klijenti prepoznaju našu odgovornost, vrhunski kvalitet usluga i stručnost u svakom aspektu našeg rada.</p>
+      </div>
+      <div class="revs" id="revs"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= SAVETI ================= -->
+<section class="page" data-page="saveti">
+  <div class="phero">
+    <div class="tri t3"><svg><use href="#tri" stroke="#ee3b3b"/></svg></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="#pocetna" data-go="pocetna">Početna</a> / Saveti</div>
+      <span class="eyebrow">Saveti</span>
+      <h1>Saveti za klimu i ventilaciju</h1>
+      <p>Kako da vaš klima uređaj i ventilacioni sistem rade efikasno i dugo – od godišnjeg servisa do čišćenja kuhinjske nape.</p>
+    </div>
+  </div>
+  <section class="sec">
+    <div class="wrap blog" id="blog"></div>
+  </section>
+</section>
+
+<!-- ================= KONTAKT ================= -->
+<section class="page" data-page="kontakt">
+  <div class="phero">
+    <div class="tri t3"><svg><use href="#tri" stroke="#8cc63f"/></svg></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="#pocetna" data-go="pocetna">Početna</a> / Kontakt</div>
+      <span class="eyebrow">Kontakt</span>
+      <h1>Kontaktirajte nas već danas</h1>
+      <p>Spremni smo da razjasnimo sva vaša pitanja i pružimo vam najbolja rešenja.</p>
+    </div>
+  </div>
+  <section class="sec">
+    <div class="wrap">
+      <div class="kgrid">
+        <div class="kinfo">
+          <div class="ki rv"><span class="ic"><svg><use href="#i-phone"/></svg></span><div><small>Telefon</small><a href="tel:+381646728033">+381 64 672 8033</a><a href="tel:+38162354813">+381 62 354 813</a></div></div>
+          <div class="ki rv d1"><span class="ic"><svg><use href="#i-mail"/></svg></span><div><small>Email</small><a href="mailto:servis@emicool.rs">servis@emicool.rs</a><a href="mailto:emicoolkv@gmail.com">emicoolkv@gmail.com</a></div></div>
+          <div class="ki rv d2"><span class="ic"><svg><use href="#i-pin"/></svg></span><div><small>Adresa</small><b>ul. Jastrebarska 118</b><b>Bukovica, Kraljevo</b><a href="https://maps.app.goo.gl/NVVNZD8X7nw6ikiJA" target="_blank" rel="noopener" style="color:var(--blue-d);font-size:.9rem;margin-top:4px">Otvori u Google mapama →</a></div></div>
+          <div class="ki rv d2"><span class="ic"><svg><use href="#i-map"/></svg></span><div><small>Teritorija</small><b>Radimo na čitavoj teritoriji Republike Srbije</b></div></div>
+          <div class="ki rv d3"><span class="ic"><svg><use href="#i-clock"/></svg></span><div><small>Radno vreme</small><b>Ponedeljak – petak: 07:00h – 20:00h</b><b>Vikend: 09:00h – 17:00h</b></div></div>
+        </div>
+        <form class="form rv d1" id="cform" action="https://formsubmit.co/servis@emicool.rs" method="POST">
+          <h3>Pošaljite upit</h3>
+          <p>Za više informacija ili da zakažete servis, popunite formu i javićemo vam se.</p>
+          <input type="hidden" name="_subject" value="Novi upit sa sajta EMICOOL">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <div class="fr">
+            <div class="fg"><label for="f-ime">Ime i prezime</label><input id="f-ime" name="Ime i prezime" required placeholder="Vaše ime"></div>
+            <div class="fg"><label for="f-tel">Telefon</label><input id="f-tel" name="Telefon" type="tel" required placeholder="06x xxx xxxx"></div>
+          </div>
+          <div class="fr">
+            <div class="fg"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" placeholder="vas@email.com"></div>
+            <div class="fg"><label for="f-usl">Usluga</label>
+              <select id="f-usl" name="Usluga"><option>Klimatizacija</option><option>Kuhinjska ventilacija</option><option>Prostorna ventilacija</option><option>Drugo</option></select></div>
+          </div>
+          <div class="fg"><label for="f-por">Poruka</label><textarea id="f-por" name="Poruka" required placeholder="Opišite šta vam je potrebno..."></textarea></div>
+          <label class="agree"><input type="checkbox" required> <span>Saglasan/na sam sa <a href="#privatnost" data-go="privatnost">Politikom privatnosti</a>.</span></label>
+          <button class="btn btn-p" type="submit">Pošaljite upit<svg><use href="#i-arrow"/></svg></button>
+          <div class="fmsg" id="fmsg"></div>
+        </form>
+      </div>
+      <a class="map rv" href="https://maps.app.goo.gl/NVVNZD8X7nw6ikiJA" target="_blank" rel="noopener" aria-label="Otvori EMICOOL u Google mapama"><img src="assets/mapa.webp" alt="Mapa – EMICOOL, Jastrebarska 118, Kraljevo"><span class="mcard"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><b>EMICOOL</b><small>ul. Jastrebarska 118, Bukovica, Kraljevo</small><em>Otvori u Google mapama →</em></span></span></a>
+    </div>
+  </section>
+</section>
+
+<!-- ================= USLOVI ================= -->
+<section class="page" data-page="uslovi">
+  <div class="phero"><div class="wrap"><div class="crumbs"><a href="#pocetna" data-go="pocetna">Početna</a> / Uslovi korišćenja</div><h1>Uslovi korišćenja</h1></div></div>
+  <section class="sec"><div class="wrap legal">
+    <p>Korišćenjem ovog sajta prihvatate uslove korišćenja navedene u nastavku. Ukoliko se ne slažete sa njima, molimo vas da ne koristite sajt.</p>
+    <h2>1. O sajtu</h2>
+    <p>Sajt je u vlasništvu servisa EMICOOL, ul. Jastrebarska 118, Bukovica, Kraljevo. Sajt služi za predstavljanje usluga klimatizacije, kuhinjske i prostorne ventilacije i za kontakt sa korisnicima.</p>
+    <h2>2. Sadržaj</h2>
+    <p>Sav sadržaj na sajtu (tekstovi, slike, logo) služi isključivo u informativne svrhe. Trudimo se da informacije budu tačne i ažurne, ali ne garantujemo da su u svakom trenutku potpune. Cene i uslovi pojedinačnih radova dogovaraju se direktno sa servisom.</p>
+    <h2>3. Intelektualna svojina</h2>
+    <p>Logo, tekstovi i ostali sadržaj sajta ne smeju se kopirati, menjati ili koristiti u komercijalne svrhe bez prethodne pisane saglasnosti vlasnika.</p>
+    <h2>4. Kontakt forma</h2>
+    <p>Slanjem upita putem kontakt forme potvrđujete da su podaci koje ste uneli tačni. Upit ne predstavlja obavezujuću narudžbinu – termin i uslovi rada dogovaraju se naknadno.</p>
+    <h2>5. Linkovi ka drugim sajtovima</h2>
+    <p>Sajt može sadržati linkove ka sajtovima trećih lica (npr. Google mape). Ne odgovaramo za sadržaj i politiku privatnosti tih sajtova.</p>
+    <h2>6. Izmene uslova</h2>
+    <p>Zadržavamo pravo da ove uslove izmenimo u bilo kom trenutku. Izmene važe od trenutka objavljivanja na sajtu.</p>
+    <h2>7. Kontakt</h2>
+    <p>Za sva pitanja u vezi sa ovim uslovima pišite nam na <a href="mailto:servis@emicool.rs" style="color:var(--blue-d);font-weight:700">servis@emicool.rs</a> ili nas pozovite na +381 64 672 8033.</p>
+  </div></section>
+</section>
+
+<!-- ================= PRIVATNOST ================= -->
+<section class="page" data-page="privatnost">
+  <div class="phero"><div class="wrap"><div class="crumbs"><a href="#pocetna" data-go="pocetna">Početna</a> / Politika privatnosti</div><h1>Politika privatnosti</h1></div></div>
+  <section class="sec"><div class="wrap legal">
+    <p>Servis EMICOOL poštuje vašu privatnost. Ova politika objašnjava koje podatke prikupljamo putem sajta i kako ih koristimo, u skladu sa Zakonom o zaštiti podataka o ličnosti Republike Srbije.</p>
+    <h2>1. Koje podatke prikupljamo</h2>
+    <p>Prikupljamo samo podatke koje nam sami dostavite putem kontakt forme: ime i prezime, broj telefona, email adresu i sadržaj poruke.</p>
+    <h2>2. Svrha obrade</h2>
+    <p>Podatke koristimo isključivo da bismo odgovorili na vaš upit, dogovorili termin i pružili traženu uslugu. Podatke ne koristimo za slanje reklamnih poruka bez vaše saglasnosti.</p>
+    <h2>3. Deljenje podataka</h2>
+    <p>Podatke ne prodajemo niti ustupamo trećim licima. Poruke iz kontakt forme se dostavljaju putem servisa FormSubmit (formsubmit.co), koji služi samo za prosleđivanje poruke na našu email adresu.</p>
+    <h2>4. Čuvanje podataka</h2>
+    <p>Podatke čuvamo onoliko dugo koliko je potrebno da bismo odgovorili na upit i izvršili uslugu, a nakon toga ih brišemo, osim ako zakon ne nalaže drugačije.</p>
+    <h2>5. Vaša prava</h2>
+    <ul>
+      <li>pravo da zatražite uvid u podatke koje imamo o vama,</li>
+      <li>pravo na ispravku ili brisanje podataka,</li>
+      <li>pravo da povučete saglasnost u bilo kom trenutku,</li>
+      <li>pravo na pritužbu Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti.</li>
+    </ul>
+    <h2>6. Kolačići</h2>
+    <p>Sajt ne koristi kolačiće za praćenje ili reklame. Link ka Google mapama otvara sajt kompanije Google, koji ima sopstvenu politiku privatnosti.</p>
+    <h2>7. Kontakt</h2>
+    <p>Za sva pitanja u vezi sa privatnošću pišite nam na <a href="mailto:servis@emicool.rs" style="color:var(--blue-d);font-weight:700">servis@emicool.rs</a>.</p>
+  </div></section>
+</section>
+</main>
+
+<footer>
+  <div class="fcall">
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="tri t1" style="left:8%;top:60px"><svg><use href="#tri" stroke="#8cc63f"/></svg></div>
+    <div class="tri t3" style="right:9%;top:auto;bottom:70px"><svg><use href="#tri" stroke="#ee3b3b"/></svg></div>
+    <div class="wrap" style="position:relative;z-index:2">
+      <span class="eyebrow rv">EMICOOL klima servis</span>
+      <h2 class="rv d1">Tu smo za Vas u svakom trenutku!</h2>
+      <p class="rv d2">Brzo i efikasno rešavamo sve Vaše potrebe vezane za klimatizaciju i ventilaciju. Ne ustručavajte se, već nas pozovite odmah!</p>
+      <a href="tel:+381646728033" class="bigphone rv d3"><span class="pi"><svg><use href="#i-phone"/></svg></span>+381 64 672 8033</a>
+      <div class="alt rv d3">
+        <a href="tel:+38162354813"><svg><use href="#i-phone"/></svg>+381 62 354 813</a>
+        <a href="mailto:servis@emicool.rs"><svg><use href="#i-mail"/></svg>servis@emicool.rs</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <img src="assets/logo-white.png" alt="EMICOOL">
+        <p>Klimatizacija, kuhinjska i prostorna ventilacija. Montaža, popravka, demontaža i čišćenje – na čitavoj teritoriji Republike Srbije.</p>
+      </div>
+      <div>
+        <h4>Stranice</h4>
+        <ul><li><a href="#pocetna" data-go="pocetna">Početna</a></li><li><a href="#usluge" data-go="usluge">Usluge</a></li><li><a href="#o-nama" data-go="o-nama">O nama</a></li><li><a href="#saveti" data-go="saveti">Saveti</a></li><li><a href="#kontakt" data-go="kontakt">Kontakt</a></li></ul>
+      </div>
+      <div>
+        <h4>Usluge</h4>
+        <ul><li><a href="#usluge/kuhinjska" data-go="usluge" data-anchor="kuhinjska">Kuhinjska ventilacija</a></li><li><a href="#usluge/klimatizacija" data-go="usluge" data-anchor="klimatizacija">Klimatizacija</a></li><li><a href="#usluge/prostorna" data-go="usluge" data-anchor="prostorna">Prostorna ventilacija</a></li></ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="https://maps.app.goo.gl/NVVNZD8X7nw6ikiJA" target="_blank" rel="noopener">ul. Jastrebarska 118, Bukovica, Kraljevo</a></li>
+          <li><a href="tel:+381646728033">+381 64 672 8033</a></li>
+          <li><a href="tel:+38162354813">+381 62 354 813</a></li>
+          <li><a href="mailto:servis@emicool.rs">servis@emicool.rs</a></li>
+          <li>Pon – pet: 07–20h · Vikend: 09–17h</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© <span id="yr">2026</span> EMICOOL. Sva prava zadržana.</span>
+      <span><a href="#uslovi" data-go="uslovi">Uslovi korišćenja</a> · <a href="#privatnost" data-go="privatnost">Politika privatnosti</a></span>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:+381646728033" class="fphone" aria-label="Pozovite nas"><svg><use href="#i-phone"/></svg></a>
+
+<div class="modal" id="modal"><div class="mb"><button class="x" id="mx" aria-label="Zatvori">×</button><div id="mc"></div></div></div>
+
+<div class="trans" id="trans"><div class="pn b"></div><div class="pn w"></div><img src="assets/logo.png" alt=""></div>
+
+<script>
+const REVS=[
+ {n:"Jelica Stanković",t:"Ekipa je pokazala izuzetnu profesionalnost i brzinu u svom radu. Instalacija klima uređaja je obavljena besprekorno, bez ijednog problema. Toplo ih preporučujem svima koji traže vrhunski kvalitet usluge."},
+ {n:"Mateja Pantović",t:"Braćela je demontirao jako brzo staru klimu i postavio novu. Vrh ste momci. Imate moju preporuku. Hvala vam puno."},
+ {n:"Milica Balša",t:"Serviser je došao tačno prema dogovoru i odmah se posvetio popravci. Klima sada radi odlično, kao da je tek instalirana! Bio je izuzetno pažljiv i efikasan, a prostor je ostavio urednim. Veoma sam zadovoljna uslugom i sigurno ću ih ponovo angažovati."}
+];
+const POSTS=[
+ {img:"assets/klima.webp",cat:"Klimatizacija",t:"Ne čekajte da klima prestane da hladi – zašto je godišnji servis važan",ex:"Pravo vreme za servis klime je pre letnjih vrućina – idealno u prolećnim mesecima, martu ili aprilu.",
+  body:`<p>Mnogi korisnici klima uređaja prave grešku čekajući da se pojave prvi problemi sa hlađenjem pre nego što se odluče za servis klime. Ipak, pravi trenutak za redovan godišnji servis je pre nego što temperature porastu, idealno u prolećnim mesecima – martu ili aprilu.</p><p>Tokom zime, klima uređaji miruju ili se koriste u režimu grejanja, ali se u njima ipak nakupljaju prašina, vlaga, buđ i druge nečistoće. To ne samo da utiče na efikasnost rada uređaja, već i povećava potrošnju struje i znatno smanjuje kvalitet vazduha koji udišemo u zatvorenom prostoru.</p><h3>Šta obuhvata redovan servis klime?</h3><p>Godišnji servis klime podrazumeva više koraka, među kojima su najvažniji:</p><ul><li>Čišćenje filtera unutrašnje jedinice</li><li>Pranje isparivača i kondenzatora</li><li>Provera odvoda za kondenz</li><li>Dezinfekcija delova kako bi se uklonile bakterije i gljivice</li></ul><p>Klima majstor Ivan Pavlović ističe da je neophodno obaviti dubinsko pranje klime, koje uključuje skidanje maske i filtera, postavljanje cerade (specijalne kese za pranje), zatim detaljno čišćenje pod pritiskom i sušenje. Nakon toga, klima se ponovo sklapa i testira.</p><h3>Važnost servisiranja spoljne jedinice</h3><p>Mnogi zaboravljaju da i spoljna jedinica zahteva pažnju. Njeno čišćenje je ključno jer se u njoj sakupljaju prašina i prljavština iz spoljnog okruženja, paučina i lišće, kao i biljke koje mogu ući u ventilaciju. Ako je spoljna jedinica zaprljana, dolazi do slabijeg protoka vazduha, što direktno utiče na učinak klime i može dovesti do većih kvarova tokom leta.</p><h3>Redovan servis klime štedi novac i produžava vek uređaja</h3><ul><li>Uštedite na računima za struju</li><li>Smanjite rizik od skupih kvarova</li><li>Produžite radni vek vašeg uređaja</li><li>Obezbedite čist i zdrav vazduh u vašem domu</li></ul>`},
+ {img:"assets/hauba.webp",cat:"Kuhinjska ventilacija",t:"Ventilacija za kuhinju, čišćenje i održavanje",ex:"Čista kuhinjska napa ne samo da će obezbediti da udišete čist vazduh, već će i sprečiti opasnost od požara.",
+  body:`<h3>Zašto je važno održavati ventilacioni sistem za kuhinju?</h3><p>Kao i svaki drugi kuhinjski uređaj, vaš ventilacioni sistem za kuhinju ili napa treba periodično čišćenje i održavanje. Održava vazduh u vašoj kuhinji čistim tako što usisava sav taj dim, masnoću i miris. Čista kuhinjska napa ne samo da će obezbediti da udišete čist vazduh, već će i sprečiti opasnost od požara. Ovo se odnosi i na kućne i na komercijalne kuhinje.</p><p>Prljavština i masnoća nagomilani u filteru i kanalu postaju plodno tlo za mikrobe i bakterije ako se ne čiste periodično. Za komercijalne ili društvene kuhinje, ovo je ključni korak da ostanete u skladu sa kodeksom protivpožarne bezbednosti i izbegnete kažnjavanje vašeg poslovanja.</p><h3>Koliko često treba čistiti kuhinjske otvore?</h3><p>Učestalost čišćenja i održavanja ventilacije za kuhinju zavisi od količine kuvane hrane i koliko često se koristi ventilacioni sistem:</p><ul><li>Izduvni sistemi za kuvanje na čvrsto gorivo – mesečno čišćenje</li><li>Velike komercijalne kuhinje koje rade 24/7 – tromesečno čišćenje</li><li>Kuhinje sa umerenom zapreminom kuvanja – svakih 6 meseci</li><li>Ventilacioni sistemi male zapremine – godišnje čišćenje</li></ul>`},
+ {img:"assets/cevi.webp",cat:"Prostorna ventilacija",t:"Ventilacioni sistemi, za kvalitetniji vazduh u zatvorenom prostoru",ex:"Dobro održavani ventilacioni sistemi značajno poboljšavaju kvalitet vazduha unutar zgrada.",
+  body:`<p>U svetu poslovanja, održavanje dobrog kvaliteta vazduha u zatvorenom prostoru je ključno za zdravlje i produktivnost. Loš kvalitet vazduha u zatvorenom prostoru može dovesti do različitih zdravstvenih problema i smanjene efikasnosti radnog okruženja.</p><p>Ventilacioni sistemi imaju ključnu ulogu u obezbeđivanju dobrog kvaliteta vazduha. Ovi sistemi omogućavaju uklanjanje zagađivača poput prašine, hemikalija, mirisa i alergena, dok istovremeno zamenjuju ustajali vazduh svežim spoljnim. Pored čišćenja vazduha, ventilacija reguliše temperaturu i nivo vlažnosti.</p><h3>Redovno održavanje</h3><p>Ventilacioni sistemi zahtevaju redovno održavanje kako bi funkcionisali efikasno. Akumulacija prašine, buđi i drugih zagađivača može ugroziti efikasnost sistema i negativno uticati na kvalitet vazduha. Da bi se obezbedio optimalan učinak sistema, neophodno je redovno čišćenje, zamena filtera i inspekcija ventilacionih kanala.</p><h3>Prirodna i mehanička ventilacija</h3><p>Prirodna ventilacija se oslanja na spoljne faktore, kao što su prozori, ventilacioni otvori i temperaturne razlike. Mehanička ventilacija koristi ventilatore i klima uređaje za aktivnu cirkulaciju vazduha i obezbeđivanje optimalnog kvaliteta vazduha.</p>`},
+ {img:"assets/freon.webp",cat:"Klimatizacija",t:"Ugradnja klime, demontaža i servis",ex:"Vaš partner za udobnost, zdravlje i efikasnost – tri ključna aspekta za dugotrajan rad klima uređaja.",
+  body:`<p>Klimatizacija je danas ključna za optimalan komfor, zdravlje i efikasnost u svim prostorima. Bilo da se radi o domu, kancelariji ili industrijskom objektu, kvalitetna ugradnja, demontaža i efikasan servis su ključni za dugotrajan rad klima uređaja.</p><h3>Montaža klima uređaja</h3><p>Ugradnja klime zahteva stručnost i preciznost. Samo postavljanje uređaja nije dovoljno. Ključno je pravilno povezivanje svih komponenti sistema.</p><h3>Demontaža klima uređaja</h3><p>Demontaža klima zahteva pažnju kako bi se izbegle štete na uređaju i instalacijama. Bilo da se uređaj premešta, prestaje koristiti ili menja, važno je angažovati stručnjake koji će to uraditi bezbedno.</p><h3>Zašto je servis klima uređaja važan?</h3><ul><li><b>Povećanje energetske efikasnosti:</b> redovno čišćenje filtera i provera sistema smanjuju potrošnju energije.</li><li><b>Produženi vek trajanja uređaja:</b> redovni pregledi i servis sprečavaju nastanak ozbiljnih kvarova.</li><li><b>Zdraviji prostor:</b> čišćenje i zamena filtera poboljšavaju kvalitet vazduha, što je naročito važno za osobe sa alergijama.</li><li><b>Pravilno funkcionisanje sistema:</b> provera napajanja i čišćenje spoljnog dela sprečavaju zastoj i neželjene kvarove.</li></ul>`}
+];
+const star='<svg><use href="#i-star"/></svg>';
+const stars=star.repeat(5);
+const esc=s=>s.replace(/</g,'&lt;');
+function short(t,n){return t.length>n?t.slice(0,t.lastIndexOf(' ',n))+'…':t}
+document.getElementById('revs').innerHTML=REVS.map((r,i)=>`<div class="rev rv ${['','d1','d2'][i]}"><div class="in"><span class="qmark">”</span><div class="stars">${stars}</div><p>${esc(short(r.t,110))}</p>${r.t.length>110?`<button class="rm" data-rev="${i}">Pročitaj više</button>`:''}<div class="who"><span class="av">${r.n[0]}</span><div><b>${r.n}</b><small>Klijent</small></div></div></div></div>`).join('');
+document.getElementById('blog').innerHTML=POSTS.map((p,i)=>`<button class="post rv ${i%2?'d1':''}" data-post="${i}"><div class="im"><img src="${p.img}" alt=""></div><div class="bd"><span class="cat">${p.cat}</span><h3>${p.t}</h3><p>${p.ex}</p><span class="more">Pročitaj savet<svg><use href="#i-arrow"/></svg></span></div></button>`).join('');
+
+const modal=document.getElementById('modal'),mc=document.getElementById('mc');
+function openModal(html,cls){mc.innerHTML=html;modal.className='modal open '+(cls||'');document.body.style.overflow='hidden';modal.querySelector('.mb').scrollTop=0}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('mx').onclick=closeModal;
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-rev]');
+  if(r){const v=REVS[r.dataset.rev];openModal(`<div class="stars">${stars}</div><h2>${v.n}</h2><p>${esc(v.t)}</p>`,'rev-modal');return}
+  const p=e.target.closest('[data-post]');
+  if(p){const v=POSTS[p.dataset.post];openModal(`<span class="eyebrow">${v.cat}</span><h2 style="margin-top:10px">${v.t}</h2>${v.body}<div class="mcta"><b>Ne čekajte predugo – pozovite nas odmah!</b><a href="tel:+381646728033" class="btn btn-p"><svg><use href="#i-phone"/></svg>Pozovite nas</a></div>`);return}
+});
+
+/* routing + transition */
+const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('nav a[data-go]')];
+const hdr=document.getElementById('hdr'),nav=document.getElementById('nav'),burger=document.getElementById('burger'),trans=document.getElementById('trans');
+let cur=null,busy=false;
+function parse(){const h=(location.hash||'#pocetna').slice(1).split('/');const pg=pages.some(p=>p.dataset.page===h[0])?h[0]:'pocetna';return [pg,h[1]]}
+function show(pg,anchor,instant){
+  pages.forEach(p=>p.classList.toggle('show',p.dataset.page===pg));
+  links.forEach(a=>a.classList.toggle('on',a.dataset.go===pg));
+  cur=pg;
+  const t=anchor&&document.getElementById(anchor);
+  if(t){setTimeout(()=>window.scrollTo({top:t.getBoundingClientRect().top+scrollY-130,behavior:instant?'auto':'smooth'}),instant?0:60)}else window.scrollTo(0,0);
+  setTimeout(observe,50);
+}
+function go(pg,anchor){
+  nav.classList.remove('open');burger.classList.remove('x');
+  const hash='#'+pg+(anchor?'/'+anchor:'');
+  if(pg===cur){try{history.replaceState(null,'',hash)}catch(_){}const t=anchor&&document.getElementById(anchor);if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-130,behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'});return}
+  if(busy)return;busy=true;
+  trans.className='trans on';
+  setTimeout(()=>{try{history.pushState(null,'',hash)}catch(_){}show(pg,anchor,true);trans.className='trans out';setTimeout(()=>{trans.className='trans';busy=false},800)},1050);
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-go],a[data-anchor]');if(!a)return;
+  e.preventDefault();go(a.dataset.go||cur,a.dataset.anchor);
+});
+window.addEventListener('popstate',()=>{const [p,a]=parse();show(p,a,true)});
+burger.onclick=()=>{nav.classList.toggle('open');burger.classList.toggle('x')};
+addEventListener('scroll',()=>hdr.classList.toggle('sc',scrollY>30),{passive:true});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+function observe(){document.querySelectorAll('.page.show .rv:not(.in), footer .rv:not(.in)').forEach(el=>io.observe(el))}
+
+/* form */
+document.getElementById('cform').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,m=document.getElementById('fmsg'),b=f.querySelector('button[type=submit]');
+  b.disabled=true;b.style.opacity=.7;m.className='fmsg';
+  try{
+    const r=await fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+    if(!r.ok)throw 0;m.textContent='Hvala! Vaš upit je poslat – javićemo vam se uskoro.';m.className='fmsg ok';f.reset();
+  }catch(_){m.innerHTML='Slanje nije uspelo. Pozovite nas na <a href="tel:+381646728033"><b>+381 64 672 8033</b></a>.';m.className='fmsg err'}
+  b.disabled=false;b.style.opacity=1;
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+const [p0,a0]=parse();show(p0,a0,true);
+</script>
+</body>
+</html>

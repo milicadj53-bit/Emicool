@@ -75,8 +75,8 @@ nav a.on{color:var(--blue-d);background:var(--blue-l)}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:.88rem;font-weight:600;color:var(--navy)}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--green)}
 .hero-img{position:relative}
-.hero-img .ph{border-radius:28px;overflow:hidden;box-shadow:var(--sh);aspect-ratio:4/3.4;position:relative}
-.hero-img .ph img{width:100%;height:100%;object-fit:cover;animation:kb 16s ease-in-out infinite alternate}
+.hero-img .ph{border-radius:28px;overflow:hidden;box-shadow:var(--sh);aspect-ratio:4/4.5;max-height:620px;position:relative;margin-left:auto}
+.hero-img .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kb 16s ease-in-out infinite alternate}
 @keyframes kb{to{transform:scale(1.08) translateX(-2%)}}
 .float{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--sh);padding:14px 18px;display:flex;align-items:center;gap:12px;font-weight:700;color:var(--navy);font-size:.92rem;animation:fl 5s ease-in-out infinite}
 .float small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
@@ -104,6 +104,7 @@ nav a.on{color:var(--blue-d);background:var(--blue-l)}
 .intro-img{position:relative}
 .intro-img img{border-radius:24px;box-shadow:var(--sh);aspect-ratio:4/3.3;object-fit:cover;width:100%}
 .intro-img .badge{position:absolute;right:-20px;bottom:-26px;background:var(--navy);color:#fff;border-radius:20px;padding:22px 26px;max-width:250px;box-shadow:var(--sh)}
+.intro-img .badge.bl{right:auto;left:-20px}
 .intro-img .badge b{display:block;font-size:1.05rem;margin-bottom:4px}
 .intro-img .badge span{font-size:.88rem;opacity:.8}
 .intro p+p{margin-top:16px}
@@ -360,10 +361,11 @@ footer{background:var(--navy);color:#b8c8d2;position:relative;overflow:hidden}
   .chip{flex:none;white-space:nowrap}
   @keyframes mq{to{transform:translateX(calc(-100% / 3))}}
   .hero-img{margin-top:10px}
+  .hero-img .ph{aspect-ratio:1/1}
   .f1{left:8px;bottom:-20px}.f2{right:8px;top:-18px}
   .phero{padding:118px 0 50px}
   .svc,.dgrid,.steps,.vals,.feats,.two,.fr{grid-template-columns:1fr}
-  .intro-img .badge{right:10px;bottom:-24px}
+  .intro-img .badge,.intro-img .badge.bl{position:relative;left:auto;right:auto;bottom:auto;margin:-36px 16px 0;max-width:none;padding:18px 20px}
   .post{grid-template-columns:1fr}
   .post .im img{min-height:0;aspect-ratio:16/9}
   .form{padding:28px 22px}
@@ -442,7 +444,7 @@ footer{background:var(--navy);color:#b8c8d2;position:relative;overflow:hidden}
         <div class="hero-chips rv d3"><div class="trk"><span class="chip"><i></i>Ugradnja svih brendova</span><span class="chip"><i></i>Sertifikovan servis</span><span class="chip"><i></i>Radimo na čitavoj teritoriji Srbije</span><span class="chip dup" aria-hidden="true"><i></i>Ugradnja svih brendova</span><span class="chip dup" aria-hidden="true"><i></i>Sertifikovan servis</span><span class="chip dup" aria-hidden="true"><i></i>Radimo na čitavoj teritoriji Srbije</span><span class="chip dup" aria-hidden="true"><i></i>Ugradnja svih brendova</span><span class="chip dup" aria-hidden="true"><i></i>Sertifikovan servis</span><span class="chip dup" aria-hidden="true"><i></i>Radimo na čitavoj teritoriji Srbije</span></div></div>
       </div>
       <div class="hero-img rv d2">
-        <div class="ph"><img src="assets/klima.webp" alt="Čišćenje i dezinfekcija klima uređaja"></div>
+        <div class="ph"><img src="assets/hero.webp" alt="Klima uređaj u modernom stanu"></div>
         <div class="float f1"><span class="ic"><svg><use href="#i-shield"/></svg></span><div>Garancija<small>na uređaje i izvedene radove</small></div></div>
         <div class="float f2"><span class="ic"><svg><use href="#i-bolt"/></svg></span><div>Brza i pouzdana<small>rešenja</small></div></div>
       </div>
@@ -452,8 +454,8 @@ footer{background:var(--navy);color:#b8c8d2;position:relative;overflow:hidden}
   <section class="sec">
     <div class="wrap intro">
       <div class="intro-img rv">
-        <img src="assets/serviser.webp" alt="EMICOOL serviser">
-        <div class="badge"><b>Tu smo za Vas u svakom trenutku!</b><span>Brzo i efikasno rešavamo sve Vaše potrebe vezane za klimatizaciju i ventilaciju.</span></div>
+        <img src="assets/spoljna-jedinica.webp" alt="Spoljna jedinica klime na fasadi" style="object-position:70% 50%">
+        <div class="badge bl"><b>Tu smo za Vas u svakom trenutku!</b><span>Brzo i efikasno rešavamo sve Vaše potrebe vezane za klimatizaciju i ventilaciju.</span></div>
       </div>
       <div class="rv d1">
         <span class="eyebrow">EMICOOL servis za Vas</span>
